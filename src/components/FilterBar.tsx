@@ -1,4 +1,4 @@
-import { Search, RefreshCw, Filter, BookOpen, User, Trophy, ChevronDown } from 'lucide-react';
+import { Search, RefreshCw, Filter, BookOpen, Trophy, ChevronDown } from 'lucide-react';
 
 export type ScoreFilter = 'all' | 'excellent' | 'good' | 'pass' | 'fail';
 
@@ -41,12 +41,12 @@ export const FilterBar = ({
   const buttonBaseStyle = 'h-11 px-4 text-sm font-medium rounded-xl transition-all duration-200 flex items-center gap-2';
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
       <div className="flex flex-col gap-5">
         <div className="flex flex-col lg:flex-row gap-4">
-          <div className="flex flex-col sm:flex-row gap-4 flex-1">
+          <div className="flex flex-col md:flex-row gap-4 flex-1">
             <div className="flex-1 min-w-0">
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                 课程筛选
               </label>
               <div className="relative">
@@ -67,7 +67,7 @@ export const FilterBar = ({
             </div>
 
             <div className="flex-1 min-w-0">
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                 学生搜索
               </label>
               <div className="relative">
@@ -95,11 +95,11 @@ export const FilterBar = ({
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-          <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider flex-shrink-0">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+          <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider flex-shrink-0">
             成绩等级
           </span>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2.5">
             {scoreFilterOptions.map((option) => {
               const isActive = scoreFilter === option.value;
               return (
@@ -108,7 +108,7 @@ export const FilterBar = ({
                   onClick={() => onScoreFilterChange(option.value)}
                   className={`h-9 px-4 text-sm font-medium rounded-xl flex items-center gap-1.5 transition-all duration-200 ${isActive ? `${option.color} ${option.bgColor} ring-2 ring-current ring-opacity-20` : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'}`}
                 >
-                  <option.icon className="w-3.5 h-3.5" />
+                  <option.icon className="w-4 h-4" />
                   {option.label}
                 </button>
               );
@@ -117,9 +117,9 @@ export const FilterBar = ({
         </div>
 
         <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <span className="text-sm text-gray-500">当前显示</span>
-            <span className="inline-flex items-center justify-center min-w-8 h-7 px-2 bg-blue-50 text-blue-700 text-sm font-bold rounded-lg">
+            <span className="inline-flex items-center justify-center min-w-10 h-7 px-3 bg-blue-50 text-blue-700 text-sm font-bold rounded-xl">
               {filteredCount}
             </span>
             <span className="text-sm text-gray-500">条记录</span>
@@ -134,36 +134,36 @@ export const FilterBar = ({
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs text-gray-400">当前筛选：</span>
               {selectedCourse && (
-                <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-50 text-blue-700 text-sm font-medium rounded-xl">
-                  <BookOpen className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 text-sm font-medium rounded-xl">
+                  <BookOpen className="w-4 h-4" />
                   课程：{selectedCourse}
                   <button
                     onClick={() => onCourseChange('')}
-                    className="ml-1 hover:text-blue-900 transition-colors"
+                    className="ml-0.5 hover:text-blue-900 transition-colors"
                   >
                     ×
                   </button>
                 </span>
               )}
               {searchKeyword && (
-                <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-xl">
-                  <Search className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-xl">
+                  <Search className="w-4 h-4" />
                   搜索：{searchKeyword}
                   <button
                     onClick={() => onSearchChange('')}
-                    className="ml-1 hover:text-green-900 transition-colors"
+                    className="ml-0.5 hover:text-green-900 transition-colors"
                   >
                     ×
                   </button>
                 </span>
               )}
               {scoreFilter !== 'all' && (
-                <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-purple-50 text-purple-700 text-sm font-medium rounded-xl">
-                  <Trophy className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-purple-50 text-purple-700 text-sm font-medium rounded-xl">
+                  <Trophy className="w-4 h-4" />
                   等级：{scoreFilterOptions.find((o) => o.value === scoreFilter)?.label}
                   <button
                     onClick={() => onScoreFilterChange('all')}
-                    className="ml-1 hover:text-purple-900 transition-colors"
+                    className="ml-0.5 hover:text-purple-900 transition-colors"
                   >
                     ×
                   </button>

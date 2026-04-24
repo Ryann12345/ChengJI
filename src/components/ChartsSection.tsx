@@ -34,18 +34,20 @@ const RANGE_LABELS: Record<string, string> = {
   '90-100': '优秀 (90-100)',
 };
 
+interface EmptyChartCardProps {
+  icon: typeof BarChart3;
+  title: string;
+  description: string;
+  color: string;
+}
+
 const EmptyChartCard = ({
   icon: Icon,
   title,
   description,
   color,
-}: {
-  icon: typeof BarChart3;
-  title: string;
-  description: string;
-  color: string;
-}) => (
-  <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+}: EmptyChartCardProps) => (
+  <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
     <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
       <div className="flex items-center gap-3">
         <div className={`w-10 h-10 ${color} rounded-xl flex items-center justify-center`}>
@@ -58,25 +60,25 @@ const EmptyChartCard = ({
       </div>
     </div>
 
-    <div className="px-6 py-16">
-      <div className="flex flex-col items-center text-center">
-        <div className="relative mb-4">
-          <div className="w-20 h-20 bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl flex items-center justify-center">
-            <Sparkles className="w-10 h-10 text-gray-300" />
+    <div className="px-6 py-16 flex-1">
+      <div className="flex flex-col items-center text-center h-full justify-center">
+        <div className="relative mb-5">
+          <div className="w-24 h-24 bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl flex items-center justify-center">
+            <Sparkles className="w-12 h-12 text-gray-300" />
           </div>
-          <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-gray-200 rounded-2xl flex items-center justify-center">
-            <FileText className="w-3.5 h-3.5 text-gray-500" />
+          <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-gray-200 rounded-2xl flex items-center justify-center">
+            <FileText className="w-4 h-4 text-gray-500" />
           </div>
         </div>
 
-        <h3 className="text-lg font-bold text-gray-700 mb-1">
+        <h3 className="text-lg font-bold text-gray-700 mb-2">
           暂无统计数据
         </h3>
-        <p className="text-gray-400 text-sm max-w-xs">
+        <p className="text-gray-400 text-sm max-w-xs leading-relaxed">
           {description}
         </p>
 
-        <div className="mt-6 flex items-center gap-2 text-xs text-gray-400">
+        <div className="mt-5 flex items-center gap-2 text-xs text-gray-400">
           <TrendingUp className="w-4 h-4" />
           <span>添加数据后即可查看可视化图表</span>
         </div>
@@ -116,7 +118,7 @@ export const ChartsSection = ({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
         <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
@@ -131,7 +133,7 @@ export const ChartsSection = ({
           </div>
         </div>
 
-        <div className="p-6">
+        <div className="p-6 flex-1">
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
@@ -192,7 +194,7 @@ export const ChartsSection = ({
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
         <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
@@ -207,7 +209,7 @@ export const ChartsSection = ({
           </div>
         </div>
 
-        <div className="p-6">
+        <div className="p-6 flex-1">
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>

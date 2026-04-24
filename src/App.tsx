@@ -127,73 +127,77 @@ function App() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white shadow-lg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-6 gap-4">
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+    <div className="min-h-screen bg-gray-100 flex flex-col">
+      <header className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white shadow-md">
+        <div className="w-full max-w-screen-2xl mx-auto px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between py-5 gap-4">
+            <div className="flex-1">
+              <h1 className="text-xl md:text-2xl lg:text-3xl font-extrabold tracking-tight">
                 课程成绩分析仪表盘
               </h1>
-              <p className="mt-2 text-blue-100 text-sm">
+              <p className="mt-1.5 text-blue-100 text-sm md:text-base">
                 支持成绩录入、自动计算、数据筛选和可视化统计 · 数据自动保存至本地存储
               </p>
             </div>
-            <CSVImportExport grades={grades} onImport={handleImport} />
+            <div className="flex-shrink-0">
+              <CSVImportExport grades={grades} onImport={handleImport} />
+            </div>
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <StatsCard
-            icon={<FileText className="w-5 h-5" />}
-            title="总记录数"
-            value={grades.length}
-            subtitle={`${courseNames.length} 门课程 · ${new Set(grades.map((g) => g.studentName)).size} 名学生`}
-            iconBgColor="bg-blue-500"
-            valueColor="text-gray-800"
-          />
-          <StatsCard
-            icon={<BookOpen className="w-5 h-5" />}
-            title="课程数量"
-            value={courseNames.length}
-            subtitle={courseNames.length > 0 ? `涵盖 ${courseNames.length} 个学科` : '暂无课程数据'}
-            iconBgColor="bg-emerald-500"
-            valueColor="text-emerald-600"
-          />
-          <StatsCard
-            icon={<TrendingUp className="w-5 h-5" />}
-            title="整体平均分"
-            value={grades.length > 0 ? overallAverage : '-'}
-            subtitle={grades.length > 0 ? '基于所有课程总评计算' : '暂无成绩数据'}
-            iconBgColor="bg-amber-500"
-            valueColor="text-amber-600"
-          />
-          <StatsCard
-            icon={<Award className="w-5 h-5" />}
-            title="及格率"
-            value={`${passRate}%`}
-            subtitle={grades.length > 0 ? `${grades.filter((g) => g.totalScore >= 60).length} 人及格 / ${grades.length} 人` : '暂无成绩数据'}
-            iconBgColor={passRate >= 80 ? 'bg-green-500' : passRate >= 60 ? 'bg-yellow-500' : 'bg-red-500'}
-            valueColor={passRate >= 80 ? 'text-green-600' : passRate >= 60 ? 'text-yellow-600' : 'text-red-600'}
-          />
-        </div>
-
-        <FilterBar
-          courseNames={courseNames}
-          selectedCourse={selectedCourse}
-          searchKeyword={searchKeyword}
-          scoreFilter={scoreFilter}
-          onCourseChange={setSelectedCourse}
-          onSearchChange={setSearchKeyword}
-          onScoreFilterChange={setScoreFilter}
-          onReset={handleResetFilters}
-          filteredCount={filteredGrades.length}
-          totalCount={grades.length}
-        />
-
+      <main className="flex-1 w-full max-w-screen-2xl mx-auto px-6 lg:px-8 py-6">
         <div className="space-y-6">
+          <section>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <StatsCard
+              icon={<FileText className="w-6 h-6" />}
+              title="总记录数"
+              value={grades.length}
+              subtitle={`${courseNames.length} 门课程 · ${new Set(grades.map((g) => g.studentName)).size} 名学生`}
+              iconBgColor="bg-blue-500"
+              valueColor="text-gray-900"
+            />
+            <StatsCard
+              icon={<BookOpen className="w-6 h-6" />}
+              title="课程数量"
+              value={courseNames.length}
+              subtitle={courseNames.length > 0 ? `涵盖 ${courseNames.length} 个学科` : '暂无课程数据'}
+              iconBgColor="bg-emerald-500"
+              valueColor="text-emerald-600"
+            />
+            <StatsCard
+              icon={<TrendingUp className="w-6 h-6" />}
+              title="整体平均分"
+              value={grades.length > 0 ? overallAverage : '-'}
+              subtitle={grades.length > 0 ? '基于所有课程总评计算' : '暂无成绩数据'}
+              iconBgColor="bg-amber-500"
+              valueColor="text-amber-600"
+            />
+            <StatsCard
+              icon={<Award className="w-6 h-6" />}
+              title="及格率"
+              value={`${passRate}%`}
+              subtitle={grades.length > 0 ? `${grades.filter((g) => g.totalScore >= 60).length} 人及格 / ${grades.length} 人` : '暂无成绩数据'}
+              iconBgColor={passRate >= 80 ? 'bg-green-500' : passRate >= 60 ? 'bg-yellow-500' : 'bg-red-500'}
+              valueColor={passRate >= 80 ? 'text-green-600' : passRate >= 60 ? 'text-yellow-600' : 'text-red-600'}
+            />
+          </div>
+          </section>
+
+          <FilterBar
+            courseNames={courseNames}
+            selectedCourse={selectedCourse}
+            searchKeyword={searchKeyword}
+            scoreFilter={scoreFilter}
+            onCourseChange={setSelectedCourse}
+            onSearchChange={setSearchKeyword}
+            onScoreFilterChange={setScoreFilter}
+            onReset={handleResetFilters}
+            filteredCount={filteredGrades.length}
+            totalCount={grades.length}
+          />
+
           <GradeTable
             grades={filteredGrades}
             onDelete={deleteGrade}
@@ -209,9 +213,9 @@ function App() {
         </div>
       </main>
 
-      <footer className="bg-gray-800 text-gray-400 py-6 mt-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <footer className="bg-gray-800 text-gray-400 py-5 mt-auto">
+        <div className="w-full max-w-screen-2xl mx-auto px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
             <p className="text-sm">
               课程成绩分析仪表盘 · 数据自动保存至本地存储
             </p>
