@@ -11,7 +11,7 @@ import {
   Pie,
   Cell,
 } from 'recharts';
-import { BarChart3, PieChart as PieChartIcon } from 'lucide-react';
+import { BarChart3, PieChart as PieChartIcon, Sparkles, FileText, TrendingUp } from 'lucide-react';
 
 interface ChartsSectionProps {
   courseAverages: { courseName: string; average: number }[];
@@ -34,6 +34,57 @@ const RANGE_LABELS: Record<string, string> = {
   '90-100': '优秀 (90-100)',
 };
 
+const EmptyChartCard = ({
+  icon: Icon,
+  title,
+  description,
+  color,
+}: {
+  icon: typeof BarChart3;
+  title: string;
+  description: string;
+  color: string;
+}) => (
+  <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
+      <div className="flex items-center gap-3">
+        <div className={`w-10 h-10 ${color} rounded-xl flex items-center justify-center`}>
+          <Icon className="w-5 h-5 text-white" />
+        </div>
+        <div>
+          <h2 className="text-base font-bold text-gray-800">{title}</h2>
+          <p className="text-xs text-gray-400">可视化数据统计</p>
+        </div>
+      </div>
+    </div>
+
+    <div className="px-6 py-16">
+      <div className="flex flex-col items-center text-center">
+        <div className="relative mb-4">
+          <div className="w-20 h-20 bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl flex items-center justify-center">
+            <Sparkles className="w-10 h-10 text-gray-300" />
+          </div>
+          <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-gray-200 rounded-2xl flex items-center justify-center">
+            <FileText className="w-3.5 h-3.5 text-gray-500" />
+          </div>
+        </div>
+
+        <h3 className="text-lg font-bold text-gray-700 mb-1">
+          暂无统计数据
+        </h3>
+        <p className="text-gray-400 text-sm max-w-xs">
+          {description}
+        </p>
+
+        <div className="mt-6 flex items-center gap-2 text-xs text-gray-400">
+          <TrendingUp className="w-4 h-4" />
+          <span>添加数据后即可查看可视化图表</span>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
 export const ChartsSection = ({
   courseAverages,
   scoreDistribution,
@@ -44,14 +95,19 @@ export const ChartsSection = ({
 
   if (!hasData) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
-        <div className="text-center py-12">
-          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <BarChart3 className="w-8 h-8 text-gray-400" />
-          </div>
-          <h3 className="text-lg font-medium text-gray-700 mb-2">暂无统计数据</h3>
-          <p className="text-gray-400 text-sm">请先添加成绩记录以查看统计图表</p>
-        </div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <EmptyChartCard
+          icon={BarChart3}
+          title="各课程平均分统计"
+          description="添加成绩记录后，将展示每门课程的平均分对比图表"
+          color="bg-blue-500"
+        />
+        <EmptyChartCard
+          icon={PieChartIcon}
+          title="总评分数段分布"
+          description="添加成绩记录后，将展示各分数段的学生人数分布饼图"
+          color="bg-purple-500"
+        />
       </div>
     );
   }
@@ -60,16 +116,21 @@ export const ChartsSection = ({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50">
-          <div className="flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-blue-600" />
-            <h2 className="text-base font-bold text-gray-800">各课程平均分统计</h2>
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+              <BarChart3 className="w-5 h-5 text-blue-600" />
+            </div>
+            <div>
+              <h2 className="text-base font-bold text-gray-800">各课程平均分统计</h2>
+              <p className="text-xs text-gray-400">
+                共 {courseAverages.length} 门课程
+              </p>
+            </div>
           </div>
-          <span className="text-xs text-gray-400">
-            共 {courseAverages.length} 门课程
-          </span>
         </div>
+
         <div className="p-6">
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
@@ -116,7 +177,7 @@ export const ChartsSection = ({
                   dataKey="average"
                   name="平均分"
                   fill="url(#colorGradient)"
-                  radius={[6, 6, 0, 0]}
+                  radius={[8, 8, 0, 0]}
                   barSize={40}
                 />
                 <defs>
@@ -131,16 +192,21 @@ export const ChartsSection = ({
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50">
-          <div className="flex items-center gap-2">
-            <PieChartIcon className="w-5 h-5 text-purple-600" />
-            <h2 className="text-base font-bold text-gray-800">总评分数段分布</h2>
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
+              <PieChartIcon className="w-5 h-5 text-purple-600" />
+            </div>
+            <div>
+              <h2 className="text-base font-bold text-gray-800">总评分数段分布</h2>
+              <p className="text-xs text-gray-400">
+                共 {totalCount} 人
+              </p>
+            </div>
           </div>
-          <span className="text-xs text-gray-400">
-            共 {totalCount} 人
-          </span>
         </div>
+
         <div className="p-6">
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
@@ -149,9 +215,9 @@ export const ChartsSection = ({
                   data={scoreDistribution.filter((d) => d.count > 0)}
                   cx="50%"
                   cy="50%"
-                  innerRadius={50}
+                  innerRadius={55}
                   outerRadius={85}
-                  paddingAngle={3}
+                  paddingAngle={4}
                   dataKey="count"
                   nameKey="range"
                 >
@@ -182,24 +248,25 @@ export const ChartsSection = ({
             </ResponsiveContainer>
           </div>
         </div>
+
         <div className="px-6 pb-6">
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-3">
             {scoreDistribution.map((item, index) => (
               <div
                 key={item.range}
-                className="flex items-center gap-2 p-2.5 rounded-lg hover:bg-gray-50 transition-colors"
+                className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
               >
                 <div
-                  className="w-3 h-3 rounded-full flex-shrink-0"
+                  className="w-4 h-4 rounded-full flex-shrink-0"
                   style={{ backgroundColor: COLORS[index % COLORS.length] }}
                 />
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs text-gray-600 truncate">
+                  <p className="text-sm font-medium text-gray-700 truncate">
                     {RANGE_LABELS[item.range] || item.range}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-xs font-semibold text-gray-800">
+                  <p className="text-sm font-bold text-gray-800">
                     {item.count}人
                   </p>
                   <p className="text-xs text-gray-400">
