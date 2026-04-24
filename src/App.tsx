@@ -1,9 +1,22 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { useGrades } from './hooks/useGrades';
-import { FilterBar } from './components/FilterBar';
-import { GradeTable } from './components/GradeTable';
-import { ChartsSection } from './components/ChartsSection';
-import { StudentDetailModal } from './components/StudentDetailModal';
+import {
+  StatsCard,
+  FilterBar,
+  GradeTable,
+  ChartsSection,
+  StudentDetailModal,
+  AddEditModal,
+  CSVImportExport,
+  type ScoreFilter,
+} from './components';
+import {
+  FileText,
+  BookOpen,
+  TrendingUp,
+  Award,
+} from 'lucide-react';
+import type { Grade } from './types';
 import './App.css';
 
 function App() {
@@ -20,11 +33,28 @@ function App() {
 
   const [selectedCourse, setSelectedCourse] = useState('');
   const [searchKeyword, setSearchKeyword] = useState('');
+  const [scoreFilter, setScoreFilter] = useState<ScoreFilter>('all');
   const [selectedStudent, setSelectedStudent] = useState<string | null>(null);
+  const [showAddEditModal, setShowAddEditModal] = useState(false);
+  const [editingGrade, setEditingGrade] = useState<Grade | null>(null);
 
   const courseNames = getCourseNames();
   const courseAverages = getCourseAverages();
   const scoreDistribution = getScoreDistribution();
+
+  const overallAverage = useMemo(() => {
+    if (grades.length === 0) return 0;
+    return Math.round(
+      grades.reduce((sum, g) => sum + g.totalScore, 0) / grades.length
+    );
+  }, [grades]);
+
+  const passRate = useMemo(() => {
+    if (grades.length === 0) return 0;
+    return Math.round(
+      (grades.filter((g) => g.totalScore >= 60).length / grades.length) * 100
+    );
+  }, [grades]);
 
   const filteredGrades = useMemo(() => {
     return grades.filter((grade) => {
@@ -35,91 +65,160 @@ function App() {
         grade.studentName
           .toLowerCase()
           .includes(searchKeyword.toLowerCase());
-      return matchCourse && matchSearch;
+
+      let matchScore = true;
+      switch (scoreFilter) {
+        case 'excellent':
+          matchScore = grade.totalScore >= 90;
+          break;
+        case 'good':
+          matchScore = grade.totalScore >= 80 && grade.totalScore < 90;
+          break;
+        case 'pass':
+          matchScore = grade.totalScore >= 60 && grade.totalScore < 80;
+          break;
+        case 'fail':
+          matchScore = grade.totalScore < 60;
+          break;
+      }
+
+      return matchCourse && matchSearch && matchScore;
     });
-  }, [grades, selectedCourse, searchKeyword]);
+  }, [grades, selectedCourse, searchKeyword, scoreFilter]);
 
   const selectedStudentGrades = selectedStudent
     ? getGradesByStudent(selectedStudent)
     : [];
 
+  const handleResetFilters = useCallback(() => {
+    setSelectedCourse('');
+    setSearchKeyword('');
+    setScoreFilter('all');
+  }, []);
+
+  const handleAddClick = useCallback(() => {
+    setEditingGrade(null);
+    setShowAddEditModal(true);
+  }, []);
+
+  const handleEditClick = useCallback((grade: Grade) => {
+    setEditingGrade(grade);
+    setShowAddEditModal(true);
+  }, []);
+
+  const handleSaveGrade = useCallback(
+    (gradeData: Omit<Grade, 'id' | 'totalScore'>) => {
+      if (editingGrade) {
+        updateGrade(editingGrade.id, gradeData);
+      } else {
+        addGrade(gradeData);
+      }
+      setShowAddEditModal(false);
+      setEditingGrade(null);
+    },
+    [editingGrade, addGrade, updateGrade]
+  );
+
+  const handleImport = useCallback(
+    (importedGrades: Omit<Grade, 'id' | 'totalScore'>[]) => {
+      importedGrades.forEach((grade) => addGrade(grade));
+    },
+    [addGrade]
+  );
+
   return (
-    <div className="min-h-screen bg-gray-100">
-      <header className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-6 shadow-lg">
-        <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-3xl font-bold">课程成绩分析仪表盘</h1>
-          <p className="mt-2 text-blue-100">
-            支持成绩录入、自动计算、数据筛选和可视化统计
-          </p>
+    <div className="min-h-screen bg-gray-50">
+      <header className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white shadow-lg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-6 gap-4">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                课程成绩分析仪表盘
+              </h1>
+              <p className="mt-2 text-blue-100 text-sm">
+                支持成绩录入、自动计算、数据筛选和可视化统计 · 数据自动保存至本地存储
+              </p>
+            </div>
+            <CSVImportExport grades={grades} onImport={handleImport} />
+          </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 py-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-          <div className="bg-white rounded-lg shadow-md p-4">
-            <p className="text-sm text-gray-500 mb-1">总记录数</p>
-            <p className="text-2xl font-bold text-gray-800">{grades.length}</p>
-          </div>
-          <div className="bg-white rounded-lg shadow-md p-4">
-            <p className="text-sm text-gray-500 mb-1">课程数量</p>
-            <p className="text-2xl font-bold text-blue-600">{courseNames.length}</p>
-          </div>
-          <div className="bg-white rounded-lg shadow-md p-4">
-            <p className="text-sm text-gray-500 mb-1">平均分</p>
-            <p className="text-2xl font-bold text-green-600">
-              {grades.length > 0
-                ? Math.round(
-                    grades.reduce((sum, g) => sum + g.totalScore, 0) /
-                      grades.length
-                  )
-                : '-'}
-            </p>
-          </div>
-          <div className="bg-white rounded-lg shadow-md p-4">
-            <p className="text-sm text-gray-500 mb-1">及格率</p>
-            <p className="text-2xl font-bold text-purple-600">
-              {grades.length > 0
-                ? Math.round(
-                    (grades.filter((g) => g.totalScore >= 60).length /
-                      grades.length) *
-                      100
-                  )
-                : 0}
-              %
-            </p>
-          </div>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <StatsCard
+            icon={<FileText className="w-5 h-5" />}
+            title="总记录数"
+            value={grades.length}
+            subtitle={`${courseNames.length} 门课程 · ${new Set(grades.map((g) => g.studentName)).size} 名学生`}
+            iconBgColor="bg-blue-500"
+            valueColor="text-gray-800"
+          />
+          <StatsCard
+            icon={<BookOpen className="w-5 h-5" />}
+            title="课程数量"
+            value={courseNames.length}
+            subtitle={courseNames.length > 0 ? `涵盖 ${courseNames.length} 个学科` : '暂无课程数据'}
+            iconBgColor="bg-emerald-500"
+            valueColor="text-emerald-600"
+          />
+          <StatsCard
+            icon={<TrendingUp className="w-5 h-5" />}
+            title="整体平均分"
+            value={grades.length > 0 ? overallAverage : '-'}
+            subtitle={grades.length > 0 ? '基于所有课程总评计算' : '暂无成绩数据'}
+            iconBgColor="bg-amber-500"
+            valueColor="text-amber-600"
+          />
+          <StatsCard
+            icon={<Award className="w-5 h-5" />}
+            title="及格率"
+            value={`${passRate}%`}
+            subtitle={grades.length > 0 ? `${grades.filter((g) => g.totalScore >= 60).length} 人及格 / ${grades.length} 人` : '暂无成绩数据'}
+            iconBgColor={passRate >= 80 ? 'bg-green-500' : passRate >= 60 ? 'bg-yellow-500' : 'bg-red-500'}
+            valueColor={passRate >= 80 ? 'text-green-600' : passRate >= 60 ? 'text-yellow-600' : 'text-red-600'}
+          />
         </div>
 
         <FilterBar
           courseNames={courseNames}
           selectedCourse={selectedCourse}
           searchKeyword={searchKeyword}
+          scoreFilter={scoreFilter}
           onCourseChange={setSelectedCourse}
           onSearchChange={setSearchKeyword}
+          onScoreFilterChange={setScoreFilter}
+          onReset={handleResetFilters}
+          filteredCount={filteredGrades.length}
+          totalCount={grades.length}
         />
 
-        <GradeTable
-          grades={filteredGrades}
-          onAdd={addGrade}
-          onUpdate={updateGrade}
-          onDelete={deleteGrade}
-          onViewDetail={setSelectedStudent}
-        />
+        <div className="space-y-6">
+          <GradeTable
+            grades={filteredGrades}
+            onDelete={deleteGrade}
+            onViewDetail={setSelectedStudent}
+            onAddClick={handleAddClick}
+            onEditClick={handleEditClick}
+          />
 
-        <ChartsSection
-          courseAverages={courseAverages}
-          scoreDistribution={scoreDistribution}
-        />
+          <ChartsSection
+            courseAverages={courseAverages}
+            scoreDistribution={scoreDistribution}
+          />
+        </div>
       </main>
 
-      <footer className="bg-gray-800 text-gray-400 py-4 mt-8">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <p className="text-sm">
-            课程成绩分析仪表盘 - 数据自动保存至本地存储
-          </p>
-          <p className="text-xs mt-1">
-            计算规则：平时成绩 30% + 期中成绩 30% + 期末成绩 40%
-          </p>
+      <footer className="bg-gray-800 text-gray-400 py-6 mt-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <p className="text-sm">
+              课程成绩分析仪表盘 · 数据自动保存至本地存储
+            </p>
+            <p className="text-xs text-gray-500">
+              计算规则：平时成绩 30% + 期中成绩 30% + 期末成绩 40%
+            </p>
+          </div>
         </div>
       </footer>
 
@@ -128,6 +227,17 @@ function App() {
         onClose={() => setSelectedStudent(null)}
         studentName={selectedStudent || ''}
         grades={selectedStudentGrades}
+        overallAverage={overallAverage}
+      />
+
+      <AddEditModal
+        isOpen={showAddEditModal}
+        onClose={() => {
+          setShowAddEditModal(false);
+          setEditingGrade(null);
+        }}
+        onSave={handleSaveGrade}
+        editGrade={editingGrade}
       />
     </div>
   );
