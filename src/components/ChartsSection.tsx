@@ -47,7 +47,7 @@ const EmptyChartCard = ({
   description,
   color,
 }: EmptyChartCardProps) => (
-  <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+  <div className="w-full bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
     <div className="flex items-center gap-3 px-6 py-4 border-b border-gray-100">
       <div className={`w-9 h-9 ${color} rounded-lg flex items-center justify-center`}>
         <Icon className="w-4.5 h-4.5 text-white" />
@@ -85,7 +85,7 @@ export const ChartsSection = ({
 
   if (!hasData) {
     return (
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-4">
         <EmptyChartCard
           icon={BarChart3}
           title="各课程平均分统计"
@@ -105,8 +105,8 @@ export const ChartsSection = ({
   const totalCount = scoreDistribution.reduce((sum, item) => sum + item.count, 0);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+    <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="w-full bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
         <div className="flex items-center gap-3 px-6 py-4 border-b border-gray-100">
           <div className="w-9 h-9 bg-blue-100 rounded-lg flex items-center justify-center">
             <BarChart3 className="w-4.5 h-4.5 text-blue-600" />
@@ -181,7 +181,7 @@ export const ChartsSection = ({
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+      <div className="w-full bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
         <div className="flex items-center gap-3 px-6 py-4 border-b border-gray-100">
           <div className="w-9 h-9 bg-purple-100 rounded-lg flex items-center justify-center">
             <PieChartIcon className="w-4.5 h-4.5 text-purple-600" />

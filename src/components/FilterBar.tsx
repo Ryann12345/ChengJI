@@ -46,7 +46,7 @@ export const FilterBar = ({
   const filterButtonStyle = `${CONTROL_HEIGHT} px-4 text-sm font-medium ${CONTROL_ROUNDED} flex items-center gap-2 transition-all duration-200`;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+    <div className="w-full bg-white rounded-xl shadow-sm border border-gray-200 p-6">
       <div className="flex flex-col gap-5">
         <div className={`flex flex-col lg:flex-row ${CONTROL_GAP} items-stretch`}>
           <div className={`flex flex-col sm:flex-row ${CONTROL_GAP} flex-1`}>

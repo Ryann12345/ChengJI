@@ -23,7 +23,7 @@ export const StatsCard = ({
   trend,
 }: StatsCardProps) => {
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-all duration-200 flex flex-col min-h-[120px]">
+    <div className="w-full bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-all duration-200 flex flex-col min-h-[120px]">
       <div className="flex items-start justify-between mb-4">
         <div className="flex-1">
           <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
