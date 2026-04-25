@@ -23,27 +23,27 @@ export const StatsCard = ({
   trend,
 }: StatsCardProps) => {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 hover:shadow-md transition-all duration-200 flex flex-col min-h-[140px]">
-      <div className="flex items-start justify-between gap-3 mb-3">
-        <div className="flex-1 min-w-0">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">
+    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-all duration-200 flex flex-col min-h-[120px]">
+      <div className="flex items-start justify-between mb-4">
+        <div className="flex-1">
+          <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
             {title}
           </p>
-          <p className={`text-2xl lg:text-3xl font-extrabold ${valueColor} leading-tight`}>
+          <p className={`text-2xl font-bold ${valueColor} leading-none`}>
             {value}
           </p>
         </div>
-        <div className={`${iconBgColor} p-3 rounded-xl text-white shadow-sm flex-shrink-0`}>
+        <div className={`${iconBgColor} p-2.5 rounded-lg text-white shadow-sm flex-shrink-0 ml-4`}>
           {icon}
         </div>
       </div>
       {subtitle && (
-        <p className="text-xs text-gray-500 mt-auto leading-relaxed">
+        <p className="text-xs text-gray-400 mt-auto leading-relaxed">
           {subtitle}
         </p>
       )}
       {trend && (
-        <div className={`flex items-center gap-1.5 mt-auto pt-2 text-xs font-semibold ${trend.isPositive ? 'text-green-600' : 'text-red-600'}`}>
+        <div className={`flex items-center gap-1 mt-auto pt-2 text-xs font-medium ${trend.isPositive ? 'text-green-600' : 'text-red-600'}`}>
           <span className="flex items-center gap-0.5">
             <span>{trend.isPositive ? '↑' : '↓'}</span>
             <span>{Math.abs(trend.value)}%</span>

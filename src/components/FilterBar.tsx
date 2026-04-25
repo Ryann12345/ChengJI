@@ -23,6 +23,10 @@ const scoreFilterOptions: { value: ScoreFilter; label: string; icon: typeof Trop
   { value: 'fail', label: '不及格 (<60)', icon: Trophy, color: 'text-red-700', bgColor: 'bg-red-50' },
 ];
 
+const CONTROL_HEIGHT = 'h-10';
+const CONTROL_ROUNDED = 'rounded-lg';
+const CONTROL_GAP = 'gap-3';
+
 export const FilterBar = ({
   courseNames,
   selectedCourse,
@@ -37,16 +41,17 @@ export const FilterBar = ({
 }: FilterBarProps) => {
   const hasActiveFilters = selectedCourse || searchKeyword || scoreFilter !== 'all';
 
-  const inputBaseStyle = 'h-10 px-3.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition-all duration-200 bg-white';
-  const buttonBaseStyle = 'h-10 px-4 text-sm font-medium rounded-lg transition-all duration-200 flex items-center gap-2';
+  const inputBaseStyle = `${CONTROL_HEIGHT} px-3.5 text-sm border border-gray-200 ${CONTROL_ROUNDED} focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition-all duration-200 bg-white`;
+  const buttonBaseStyle = `${CONTROL_HEIGHT} px-4 text-sm font-medium ${CONTROL_ROUNDED} transition-all duration-200 flex items-center gap-2`;
+  const filterButtonStyle = `${CONTROL_HEIGHT} px-4 text-sm font-medium ${CONTROL_ROUNDED} flex items-center gap-2 transition-all duration-200`;
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col lg:flex-row gap-3 items-start lg:items-end">
-          <div className="flex flex-col gap-3 flex-1 w-full lg:w-auto lg:flex-row">
+    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div className="flex flex-col gap-5">
+        <div className={`flex flex-col lg:flex-row ${CONTROL_GAP} items-stretch`}>
+          <div className={`flex flex-col sm:flex-row ${CONTROL_GAP} flex-1`}>
             <div className="flex-1 min-w-0">
-              <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">
                 课程筛选
               </label>
               <div className="relative">
@@ -67,7 +72,7 @@ export const FilterBar = ({
             </div>
 
             <div className="flex-1 min-w-0">
-              <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">
                 学生搜索
               </label>
               <div className="relative">
@@ -83,7 +88,7 @@ export const FilterBar = ({
             </div>
           </div>
 
-          <div className="flex-shrink-0">
+          <div className="flex items-end sm:items-center sm:justify-end">
             <button
               onClick={onReset}
               disabled={!hasActiveFilters}
@@ -95,9 +100,9 @@ export const FilterBar = ({
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-          <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider flex-shrink-0">
-            成绩等级
+        <div className={`flex flex-col sm:flex-row sm:items-center ${CONTROL_GAP} pt-1`}>
+          <span className="text-xs font-medium text-gray-500 flex-shrink-0">
+            成绩等级筛选
           </span>
           <div className="flex flex-wrap gap-2">
             {scoreFilterOptions.map((option) => {
@@ -106,9 +111,9 @@ export const FilterBar = ({
                 <button
                   key={option.value}
                   onClick={() => onScoreFilterChange(option.value)}
-                  className={`h-9 px-3.5 text-sm font-medium rounded-lg flex items-center gap-1.5 transition-all duration-200 ${isActive ? `${option.color} ${option.bgColor} ring-2 ring-current ring-opacity-20` : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'}`}
+                  className={`${filterButtonStyle} ${isActive ? `${option.color} ${option.bgColor} ring-1 ring-current ring-opacity-30` : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'}`}
                 >
-                  <option.icon className="w-3.5 h-3.5" />
+                  <option.icon className="w-4 h-4" />
                   {option.label}
                 </button>
               );
@@ -116,21 +121,21 @@ export const FilterBar = ({
           </div>
         </div>
 
-        <div className="pt-3 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-500">当前显示</span>
-            <span className="inline-flex items-center justify-center min-w-8 h-6 px-2 bg-blue-50 text-blue-700 text-sm font-bold rounded-lg">
-              {filteredCount}
-            </span>
-            <span className="text-sm text-gray-500">条记录</span>
-            {filteredCount !== totalCount && (
-              <span className="text-sm text-gray-400">
-                （共 <span className="font-medium text-gray-600">{totalCount}</span> 条）
+        {hasActiveFilters && (
+          <div className="pt-3 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-500">当前显示</span>
+              <span className="inline-flex items-center justify-center min-w-8 h-6 px-2 bg-blue-50 text-blue-700 text-sm font-bold rounded-lg">
+                {filteredCount}
               </span>
-            )}
-          </div>
+              <span className="text-sm text-gray-500">条记录</span>
+              {filteredCount !== totalCount && (
+                <span className="text-sm text-gray-400">
+                  （共 <span className="font-medium text-gray-600">{totalCount}</span> 条）
+                </span>
+              )}
+            </div>
 
-          {hasActiveFilters && (
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs text-gray-400">当前筛选：</span>
               {selectedCourse && (
@@ -170,8 +175,8 @@ export const FilterBar = ({
                 </span>
               )}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

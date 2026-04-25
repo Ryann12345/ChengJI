@@ -19,6 +19,8 @@ import {
 import type { Grade } from './types';
 import './App.css';
 
+const CONTENT_CONTAINER = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full';
+
 function App() {
   const {
     grades,
@@ -128,10 +130,10 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
-      <header className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white shadow-lg">
-        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <header className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white shadow-lg w-full">
+        <div className={CONTENT_CONTAINER}>
           <div className="flex flex-col md:flex-row md:items-center md:justify-between py-5 gap-4">
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <h1 className="text-xl md:text-2xl lg:text-3xl font-extrabold tracking-tight">
                 课程成绩分析仪表盘
               </h1>
@@ -146,43 +148,43 @@ function App() {
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="space-y-6">
-          <section>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <StatsCard
-              icon={<FileText className="w-5 h-5" />}
-              title="总记录数"
-              value={grades.length}
-              subtitle={`${courseNames.length} 门课程 · ${new Set(grades.map((g) => g.studentName)).size} 名学生`}
-              iconBgColor="bg-blue-500"
-              valueColor="text-gray-900"
-            />
-            <StatsCard
-              icon={<BookOpen className="w-5 h-5" />}
-              title="课程数量"
-              value={courseNames.length}
-              subtitle={courseNames.length > 0 ? `涵盖 ${courseNames.length} 个学科` : '暂无课程数据'}
-              iconBgColor="bg-emerald-500"
-              valueColor="text-emerald-600"
-            />
-            <StatsCard
-              icon={<TrendingUp className="w-5 h-5" />}
-              title="整体平均分"
-              value={grades.length > 0 ? overallAverage : '-'}
-              subtitle={grades.length > 0 ? '基于所有课程总评计算' : '暂无成绩数据'}
-              iconBgColor="bg-amber-500"
-              valueColor="text-amber-600"
-            />
-            <StatsCard
-              icon={<Award className="w-5 h-5" />}
-              title="及格率"
-              value={`${passRate}%`}
-              subtitle={grades.length > 0 ? `${grades.filter((g) => g.totalScore >= 60).length} 人及格 / ${grades.length} 人` : '暂无成绩数据'}
-              iconBgColor={passRate >= 80 ? 'bg-green-500' : passRate >= 60 ? 'bg-yellow-500' : 'bg-red-500'}
-              valueColor={passRate >= 80 ? 'text-green-600' : passRate >= 60 ? 'text-yellow-600' : 'text-red-600'}
-            />
-          </div>
+      <main className={`flex-1 ${CONTENT_CONTAINER} py-6`}>
+        <div className="space-y-6 w-full">
+          <section className="w-full">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+              <StatsCard
+                icon={<FileText className="w-5 h-5" />}
+                title="总记录数"
+                value={grades.length}
+                subtitle={`${courseNames.length} 门课程 · ${new Set(grades.map((g) => g.studentName)).size} 名学生`}
+                iconBgColor="bg-blue-500"
+                valueColor="text-gray-900"
+              />
+              <StatsCard
+                icon={<BookOpen className="w-5 h-5" />}
+                title="课程数量"
+                value={courseNames.length}
+                subtitle={courseNames.length > 0 ? `涵盖 ${courseNames.length} 个学科` : '暂无课程数据'}
+                iconBgColor="bg-emerald-500"
+                valueColor="text-emerald-600"
+              />
+              <StatsCard
+                icon={<TrendingUp className="w-5 h-5" />}
+                title="整体平均分"
+                value={grades.length > 0 ? overallAverage : '-'}
+                subtitle={grades.length > 0 ? '基于所有课程总评计算' : '暂无成绩数据'}
+                iconBgColor="bg-amber-500"
+                valueColor="text-amber-600"
+              />
+              <StatsCard
+                icon={<Award className="w-5 h-5" />}
+                title="及格率"
+                value={`${passRate}%`}
+                subtitle={grades.length > 0 ? `${grades.filter((g) => g.totalScore >= 60).length} 人及格 / ${grades.length} 人` : '暂无成绩数据'}
+                iconBgColor={passRate >= 80 ? 'bg-green-500' : passRate >= 60 ? 'bg-yellow-500' : 'bg-red-500'}
+                valueColor={passRate >= 80 ? 'text-green-600' : passRate >= 60 ? 'text-yellow-600' : 'text-red-600'}
+              />
+            </div>
           </section>
 
           <FilterBar
@@ -213,8 +215,8 @@ function App() {
         </div>
       </main>
 
-      <footer className="bg-white border-t border-gray-200 py-4 mt-auto">
-        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <footer className="bg-gray-50 border-t border-gray-200 py-4 mt-auto w-full">
+        <div className={CONTENT_CONTAINER}>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <p className="text-xs text-gray-400">
               课程成绩分析仪表盘 · 数据自动保存至本地存储

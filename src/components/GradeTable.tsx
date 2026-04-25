@@ -111,42 +111,42 @@ export const GradeTable = ({
 
   if (grades.length === 0) {
     return (
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 bg-blue-100 rounded-lg flex items-center justify-center">
               <FileText className="w-4.5 h-4.5 text-blue-600" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-gray-800">成绩数据表格</h2>
-              <p className="text-xs text-gray-400">管理所有学生的课程成绩</p>
+              <h2 className="text-sm font-semibold text-gray-800">成绩数据表格</h2>
+              <p className="text-xs text-gray-500">管理所有学生的课程成绩</p>
             </div>
           </div>
           <button
             onClick={onAddClick}
             className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all duration-200 text-xs font-semibold shadow-sm hover:shadow-md flex-shrink-0"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-4 h-4" />
             添加成绩
           </button>
         </div>
 
-        <div className="px-5 py-16">
-          <div className="flex flex-col items-center text-center max-w-sm mx-auto">
-            <div className="w-20 h-20 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl flex items-center justify-center mb-5">
-              <Sparkles className="w-10 h-10 text-blue-400" />
+        <div className="px-6 py-12">
+          <div className="flex flex-col items-center text-center max-w-xs mx-auto">
+            <div className="w-16 h-16 bg-gray-50 rounded-xl flex items-center justify-center mb-4">
+              <Sparkles className="w-8 h-8 text-gray-300" />
             </div>
 
-            <h3 className="text-lg font-bold text-gray-800 mb-2">
+            <h3 className="text-base font-semibold text-gray-700 mb-2">
               暂无成绩数据
             </h3>
-            <p className="text-gray-500 mb-6 text-sm leading-relaxed">
-              还没有任何成绩记录。点击下方按钮添加第一条成绩，开始使用成绩分析仪表盘。
+            <p className="text-gray-500 mb-5 text-xs leading-relaxed">
+              还没有任何成绩记录。点击下方按钮添加第一条成绩。
             </p>
 
             <button
               onClick={onAddClick}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all duration-200 text-sm font-semibold shadow-sm hover:shadow-md"
+              className="inline-flex items-center gap-2 px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all duration-200 text-xs font-semibold shadow-sm hover:shadow-md"
             >
               <Plus className="w-4 h-4" />
               添加第一条成绩
@@ -158,15 +158,15 @@ export const GradeTable = ({
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-      <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
+    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 bg-blue-100 rounded-lg flex items-center justify-center">
             <FileText className="w-4.5 h-4.5 text-blue-600" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-gray-800">成绩数据表格</h2>
-            <p className="text-xs text-gray-400">
+            <h2 className="text-sm font-semibold text-gray-800">成绩数据表格</h2>
+            <p className="text-xs text-gray-500">
               共 {grades.length} 条记录 · 点击表头可排序
             </p>
           </div>
@@ -175,7 +175,7 @@ export const GradeTable = ({
           onClick={onAddClick}
           className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all duration-200 text-xs font-semibold shadow-sm hover:shadow-md flex-shrink-0"
         >
-          <Plus className="w-3.5 h-3.5" />
+          <Plus className="w-4 h-4" />
           添加成绩
         </button>
       </div>
@@ -183,9 +183,9 @@ export const GradeTable = ({
       <div className="overflow-x-auto">
         <div className="max-h-96 overflow-y-auto">
           <table className="w-full">
-            <thead className="bg-gradient-to-r from-gray-50 to-gray-100 sticky top-0 z-10">
+            <thead className="bg-gray-50 sticky top-0 z-10">
               <tr>
-                <th className="px-5 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider border-b border-gray-200">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">
                   <SortHeader
                     field="studentName"
                     label="学生姓名"
@@ -194,7 +194,7 @@ export const GradeTable = ({
                     onSort={handleSort}
                   />
                 </th>
-                <th className="px-5 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider border-b border-gray-200">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">
                   <SortHeader
                     field="courseName"
                     label="课程名称"
@@ -203,13 +203,13 @@ export const GradeTable = ({
                     onSort={handleSort}
                   />
                 </th>
-                <th className="px-5 py-3.5 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider border-b border-gray-200">
+                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">
                   平时 (30%)
                 </th>
-                <th className="px-5 py-3.5 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider border-b border-gray-200">
+                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">
                   期中 (30%)
                 </th>
-                <th className="px-5 py-3.5 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider border-b border-gray-200">
+                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">
                   <SortHeader
                     field="finalScore"
                     label="期末 (40%)"
@@ -218,7 +218,7 @@ export const GradeTable = ({
                     onSort={handleSort}
                   />
                 </th>
-                <th className="px-5 py-3.5 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider border-b border-gray-200">
+                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">
                   <SortHeader
                     field="totalScore"
                     label="总评"
@@ -227,7 +227,7 @@ export const GradeTable = ({
                     onSort={handleSort}
                   />
                 </th>
-                <th className="px-5 py-3.5 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider border-b border-gray-200">
+                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">
                   操作
                 </th>
               </tr>
@@ -238,65 +238,65 @@ export const GradeTable = ({
                   key={grade.id}
                   className={`hover:bg-blue-50 transition-all duration-150 cursor-default ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'}`}
                 >
-                  <td className="px-5 py-3.5">
-                    <span className="font-semibold text-gray-800 text-sm">
+                  <td className="px-6 py-3.5">
+                    <span className="font-medium text-gray-800 text-sm">
                       {grade.studentName}
                     </span>
                   </td>
-                  <td className="px-5 py-3.5">
+                  <td className="px-6 py-3.5">
                     <span className="text-gray-700 text-sm">{grade.courseName}</span>
                   </td>
-                  <td className="px-5 py-3.5 text-center">
+                  <td className="px-6 py-3.5 text-center">
                     <span className="inline-flex items-center justify-center min-w-9 h-6 px-2 bg-gray-100 text-gray-700 text-xs font-medium rounded-lg">
                       {grade.usualScore}
                     </span>
                   </td>
-                  <td className="px-5 py-3.5 text-center">
+                  <td className="px-6 py-3.5 text-center">
                     <span className="inline-flex items-center justify-center min-w-9 h-6 px-2 bg-gray-100 text-gray-700 text-xs font-medium rounded-lg">
                       {grade.midtermScore}
                     </span>
                   </td>
-                  <td className="px-5 py-3.5 text-center">
+                  <td className="px-6 py-3.5 text-center">
                     <span className="inline-flex items-center justify-center min-w-9 h-6 px-2 bg-gray-100 text-gray-700 text-xs font-medium rounded-lg">
                       {grade.finalScore}
                     </span>
                   </td>
-                  <td className="px-5 py-3.5 text-center">
+                  <td className="px-6 py-3.5 text-center">
                     <div className="flex items-center justify-center gap-2">
                       <span
-                        className={`inline-flex items-center justify-center min-w-10 h-7 px-2.5 rounded-lg text-xs font-bold ${getScoreColor(grade.totalScore)}`}
+                        className={`inline-flex items-center justify-center min-w-10 h-7 px-2.5 rounded-lg text-xs font-semibold ${getScoreColor(grade.totalScore)}`}
                       >
                         {grade.totalScore}
                       </span>
                       <span
-                        className={`text-xs font-semibold ${getScoreTextColor(grade.totalScore)}`}
+                        className={`text-xs font-medium ${getScoreTextColor(grade.totalScore)}`}
                       >
                         {getGradeLevel(grade.totalScore)}
                       </span>
                     </div>
                   </td>
-                  <td className="px-5 py-3.5 text-center">
+                  <td className="px-6 py-3.5 text-center">
                     <div className="flex items-center justify-center gap-1">
                       <button
                         onClick={() => onViewDetail(grade.studentName)}
                         className="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200"
                         title="查看详情"
                       >
-                        <Eye className="w-3.5 h-3.5" />
+                        <Eye className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => onEditClick(grade)}
                         className="p-1.5 text-gray-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all duration-200"
                         title="编辑"
                       >
-                        <Edit2 className="w-3.5 h-3.5" />
+                        <Edit2 className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => onDelete(grade.id)}
                         className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all duration-200"
                         title="删除"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                   </td>
@@ -307,7 +307,7 @@ export const GradeTable = ({
         </div>
       </div>
 
-      <div className="px-5 py-3 border-t border-gray-100 bg-gray-50/80 flex items-center justify-center gap-2">
+      <div className="px-6 py-2.5 border-t border-gray-100 bg-gray-50/80 flex items-center justify-center gap-1.5">
         <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
         <span className="text-xs text-gray-500">
           提示：点击表头可按该列升序/降序排序

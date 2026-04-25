@@ -47,27 +47,27 @@ const EmptyChartCard = ({
   description,
   color,
 }: EmptyChartCardProps) => (
-  <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
-    <div className="flex items-center gap-3 px-5 py-4 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
+  <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+    <div className="flex items-center gap-3 px-6 py-4 border-b border-gray-100">
       <div className={`w-9 h-9 ${color} rounded-lg flex items-center justify-center`}>
         <Icon className="w-4.5 h-4.5 text-white" />
       </div>
       <div>
-        <h2 className="text-sm font-bold text-gray-800">{title}</h2>
-        <p className="text-xs text-gray-400">可视化数据统计</p>
+        <h2 className="text-sm font-semibold text-gray-800">{title}</h2>
+        <p className="text-xs text-gray-500">可视化数据统计</p>
       </div>
     </div>
 
-    <div className="px-5 py-12 flex-1">
+    <div className="px-6 py-10 flex-1">
       <div className="flex flex-col items-center text-center h-full justify-center">
-        <div className="w-16 h-16 bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl flex items-center justify-center mb-4">
-          <Sparkles className="w-8 h-8 text-gray-300" />
+        <div className="w-14 h-14 bg-gray-50 rounded-xl flex items-center justify-center mb-3">
+          <Sparkles className="w-7 h-7 text-gray-300" />
         </div>
 
-        <h3 className="text-base font-bold text-gray-700 mb-1.5">
+        <h3 className="text-sm font-semibold text-gray-700 mb-1.5">
           暂无统计数据
         </h3>
-        <p className="text-gray-400 text-xs leading-relaxed">
+        <p className="text-gray-500 text-xs leading-relaxed">
           {description}
         </p>
       </div>
@@ -85,7 +85,7 @@ export const ChartsSection = ({
 
   if (!hasData) {
     return (
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <EmptyChartCard
           icon={BarChart3}
           title="各课程平均分统计"
@@ -105,21 +105,21 @@ export const ChartsSection = ({
   const totalCount = scoreDistribution.reduce((sum, item) => sum + item.count, 0);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+        <div className="flex items-center gap-3 px-6 py-4 border-b border-gray-100">
           <div className="w-9 h-9 bg-blue-100 rounded-lg flex items-center justify-center">
             <BarChart3 className="w-4.5 h-4.5 text-blue-600" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-gray-800">各课程平均分统计</h2>
-            <p className="text-xs text-gray-400">
+            <h2 className="text-sm font-semibold text-gray-800">各课程平均分统计</h2>
+            <p className="text-xs text-gray-500">
               共 {courseAverages.length} 门课程
             </p>
           </div>
         </div>
 
-        <div className="p-5 flex-1">
+        <div className="p-6 flex-1">
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
@@ -181,20 +181,20 @@ export const ChartsSection = ({
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+        <div className="flex items-center gap-3 px-6 py-4 border-b border-gray-100">
           <div className="w-9 h-9 bg-purple-100 rounded-lg flex items-center justify-center">
             <PieChartIcon className="w-4.5 h-4.5 text-purple-600" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-gray-800">总评分数段分布</h2>
-            <p className="text-xs text-gray-400">
+            <h2 className="text-sm font-semibold text-gray-800">总评分数段分布</h2>
+            <p className="text-xs text-gray-500">
               共 {totalCount} 人
             </p>
           </div>
         </div>
 
-        <div className="p-5 flex-1">
+        <div className="p-6 flex-1">
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -236,7 +236,7 @@ export const ChartsSection = ({
           </div>
         </div>
 
-        <div className="px-5 pb-5">
+        <div className="px-6 pb-6">
           <div className="grid grid-cols-2 gap-2.5">
             {scoreDistribution.map((item, index) => (
               <div
@@ -253,7 +253,7 @@ export const ChartsSection = ({
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-xs font-bold text-gray-800">
+                  <p className="text-xs font-semibold text-gray-800">
                     {item.count}人
                   </p>
                   <p className="text-xs text-gray-400">
