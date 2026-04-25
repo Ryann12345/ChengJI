@@ -1,375 +1,317 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
+import { Edit2, Trash2, Eye, ArrowUpDown, ArrowUp, ArrowDown, Plus, FileText, Sparkles } from 'lucide-react';
 import type { Grade } from '../types';
+
+type SortField = 'totalScore' | 'finalScore' | 'studentName' | 'courseName';
+type SortOrder = 'asc' | 'desc';
+
+interface SortHeaderProps {
+  field: SortField;
+  label: string;
+  sortField: SortField;
+  sortOrder: SortOrder;
+  onSort: (field: SortField) => void;
+}
+
+const SortHeader = ({
+  field,
+  label,
+  sortField,
+  sortOrder,
+  onSort,
+}: SortHeaderProps) => (
+  <button
+    onClick={() => onSort(field)}
+    className="flex items-center gap-1.5 hover:text-blue-600 transition-colors group"
+  >
+    {label}
+    <span className="inline-flex">
+      {sortField === field ? (
+        sortOrder === 'asc' ? (
+          <ArrowUp className="w-4 h-4 text-blue-600" />
+        ) : (
+          <ArrowDown className="w-4 h-4 text-blue-600" />
+        )
+      ) : (
+        <ArrowUpDown className="w-4 h-4 text-gray-300 group-hover:text-gray-500" />
+      )}
+    </span>
+  </button>
+);
 
 interface GradeTableProps {
   grades: Grade[];
-  onUpdate: (id: string, updates: Partial<Omit<Grade, 'id' | 'totalScore'>>) => void;
   onDelete: (id: string) => void;
-  onAdd: (grade: Omit<Grade, 'id' | 'totalScore'>) => void;
   onViewDetail: (studentName: string) => void;
+  onAddClick: () => void;
+  onEditClick: (grade: Grade) => void;
 }
 
 export const GradeTable = ({
   grades,
-  onUpdate,
   onDelete,
-  onAdd,
   onViewDetail,
+  onAddClick,
+  onEditClick,
 }: GradeTableProps) => {
-  const [showAddForm, setShowAddForm] = useState(false);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [newGrade, setNewGrade] = useState({
-    studentName: '',
-    courseName: '',
-    usualScore: 0,
-    midtermScore: 0,
-    finalScore: 0,
-  });
+  const [sortField, setSortField] = useState<SortField>('studentName');
+  const [sortOrder, setSortOrder] = useState<SortOrder>('asc');
 
-  const handleAddSubmit = () => {
-    if (!newGrade.studentName.trim() || !newGrade.courseName.trim()) {
-      return;
+  const handleSort = (field: SortField) => {
+    if (sortField === field) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortField(field);
+      setSortOrder('asc');
     }
-    onAdd(newGrade);
-    setNewGrade({
-      studentName: '',
-      courseName: '',
-      usualScore: 0,
-      midtermScore: 0,
-      finalScore: 0,
-    });
-    setShowAddForm(false);
   };
 
-  const handleEditChange = (
-    id: string,
-    field: keyof Omit<Grade, 'id' | 'totalScore'>,
-    value: string | number
-  ) => {
-    onUpdate(id, { [field]: value });
-  };
+  const sortedGrades = useMemo(() => {
+    const sorted = [...grades].sort((a, b) => {
+      let comparison = 0;
+      switch (sortField) {
+        case 'totalScore':
+          comparison = a.totalScore - b.totalScore;
+          break;
+        case 'finalScore':
+          comparison = a.finalScore - b.finalScore;
+          break;
+        case 'studentName':
+          comparison = a.studentName.localeCompare(b.studentName, 'zh-CN');
+          break;
+        case 'courseName':
+          comparison = a.courseName.localeCompare(b.courseName, 'zh-CN');
+          break;
+      }
+      return sortOrder === 'asc' ? comparison : -comparison;
+    });
+    return sorted;
+  }, [grades, sortField, sortOrder]);
 
   const getScoreColor = (score: number) => {
+    if (score >= 90) return 'text-green-600 bg-green-50';
+    if (score >= 80) return 'text-blue-600 bg-blue-50';
+    if (score >= 60) return 'text-yellow-600 bg-yellow-50';
+    return 'text-red-600 bg-red-50';
+  };
+
+  const getScoreTextColor = (score: number) => {
     if (score >= 90) return 'text-green-600';
     if (score >= 80) return 'text-blue-600';
     if (score >= 60) return 'text-yellow-600';
     return 'text-red-600';
   };
 
-  return (
-    <div className="bg-white rounded-lg shadow-md p-6">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold text-gray-800">成绩数据表格</h2>
-        <button
-          onClick={() => setShowAddForm(!showAddForm)}
-          className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
-        >
-          {showAddForm ? '取消' : '添加成绩'}
-        </button>
-      </div>
+  const getGradeLevel = (score: number) => {
+    if (score >= 90) return '优秀';
+    if (score >= 80) return '良好';
+    if (score >= 60) return '及格';
+    return '不及格';
+  };
 
-      {showAddForm && (
-        <div className="mb-4 p-4 bg-gray-50 rounded-md">
-          <h3 className="text-lg font-medium text-gray-700 mb-3">添加新成绩</h3>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-600 mb-1">
-                学生姓名
-              </label>
-              <input
-                type="text"
-                value={newGrade.studentName}
-                onChange={(e) =>
-                  setNewGrade({ ...newGrade, studentName: e.target.value })
-                }
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="请输入姓名"
-              />
+  if (grades.length === 0) {
+    return (
+      <div className="w-full bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 bg-blue-100 rounded-lg flex items-center justify-center">
+              <FileText className="w-4.5 h-4.5 text-blue-600" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-600 mb-1">
-                课程名称
-              </label>
-              <input
-                type="text"
-                value={newGrade.courseName}
-                onChange={(e) =>
-                  setNewGrade({ ...newGrade, courseName: e.target.value })
-                }
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="请输入课程名"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-600 mb-1">
-                平时成绩
-              </label>
-              <input
-                type="number"
-                min="0"
-                max="100"
-                value={newGrade.usualScore}
-                onChange={(e) =>
-                  setNewGrade({
-                    ...newGrade,
-                    usualScore: Math.min(
-                      100,
-                      Math.max(0, Number(e.target.value))
-                    ),
-                  })
-                }
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-600 mb-1">
-                期中成绩
-              </label>
-              <input
-                type="number"
-                min="0"
-                max="100"
-                value={newGrade.midtermScore}
-                onChange={(e) =>
-                  setNewGrade({
-                    ...newGrade,
-                    midtermScore: Math.min(
-                      100,
-                      Math.max(0, Number(e.target.value))
-                    ),
-                  })
-                }
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-600 mb-1">
-                期末成绩
-              </label>
-              <input
-                type="number"
-                min="0"
-                max="100"
-                value={newGrade.finalScore}
-                onChange={(e) =>
-                  setNewGrade({
-                    ...newGrade,
-                    finalScore: Math.min(
-                      100,
-                      Math.max(0, Number(e.target.value))
-                    ),
-                  })
-                }
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
+              <h2 className="text-sm font-semibold text-gray-800">成绩数据表格</h2>
+              <p className="text-xs text-gray-500">管理所有学生的课程成绩</p>
             </div>
           </div>
-          <div className="mt-4">
+          <button
+            onClick={onAddClick}
+            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all duration-200 text-xs font-semibold shadow-sm hover:shadow-md flex-shrink-0"
+          >
+            <Plus className="w-4 h-4" />
+            添加成绩
+          </button>
+        </div>
+
+        <div className="px-6 py-12">
+          <div className="flex flex-col items-center text-center max-w-xs mx-auto">
+            <div className="w-16 h-16 bg-gray-50 rounded-xl flex items-center justify-center mb-4">
+              <Sparkles className="w-8 h-8 text-gray-300" />
+            </div>
+
+            <h3 className="text-base font-semibold text-gray-700 mb-2">
+              暂无成绩数据
+            </h3>
+            <p className="text-gray-500 mb-5 text-xs leading-relaxed">
+              还没有任何成绩记录。点击下方按钮添加第一条成绩。
+            </p>
+
             <button
-              onClick={handleAddSubmit}
-              className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors"
+              onClick={onAddClick}
+              className="inline-flex items-center gap-2 px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all duration-200 text-xs font-semibold shadow-sm hover:shadow-md"
             >
-              确认添加
+              <Plus className="w-4 h-4" />
+              添加第一条成绩
             </button>
           </div>
         </div>
-      )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 bg-blue-100 rounded-lg flex items-center justify-center">
+            <FileText className="w-4.5 h-4.5 text-blue-600" />
+          </div>
+          <div>
+            <h2 className="text-sm font-semibold text-gray-800">成绩数据表格</h2>
+            <p className="text-xs text-gray-500">
+              共 {grades.length} 条记录 · 点击表头可排序
+            </p>
+          </div>
+        </div>
+        <button
+          onClick={onAddClick}
+          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all duration-200 text-xs font-semibold shadow-sm hover:shadow-md flex-shrink-0"
+        >
+          <Plus className="w-4 h-4" />
+          添加成绩
+        </button>
+      </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse">
-          <thead>
-            <tr className="bg-gray-50">
-              <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 border-b">
-                学生姓名
-              </th>
-              <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 border-b">
-                课程名称
-              </th>
-              <th className="px-4 py-3 text-center text-sm font-semibold text-gray-700 border-b">
-                平时成绩 (30%)
-              </th>
-              <th className="px-4 py-3 text-center text-sm font-semibold text-gray-700 border-b">
-                期中成绩 (30%)
-              </th>
-              <th className="px-4 py-3 text-center text-sm font-semibold text-gray-700 border-b">
-                期末成绩 (40%)
-              </th>
-              <th className="px-4 py-3 text-center text-sm font-semibold text-gray-700 border-b">
-                总评
-              </th>
-              <th className="px-4 py-3 text-center text-sm font-semibold text-gray-700 border-b">
-                操作
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {grades.length === 0 ? (
+        <div className="max-h-96 overflow-y-auto">
+          <table className="w-full">
+            <thead className="bg-gray-50 sticky top-0 z-10">
               <tr>
-                <td
-                  colSpan={7}
-                  className="px-4 py-8 text-center text-gray-500"
-                >
-                  暂无成绩数据，请点击"添加成绩"按钮录入
-                </td>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">
+                  <SortHeader
+                    field="studentName"
+                    label="学生姓名"
+                    sortField={sortField}
+                    sortOrder={sortOrder}
+                    onSort={handleSort}
+                  />
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">
+                  <SortHeader
+                    field="courseName"
+                    label="课程名称"
+                    sortField={sortField}
+                    sortOrder={sortOrder}
+                    onSort={handleSort}
+                  />
+                </th>
+                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">
+                  平时 (30%)
+                </th>
+                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">
+                  期中 (30%)
+                </th>
+                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">
+                  <SortHeader
+                    field="finalScore"
+                    label="期末 (40%)"
+                    sortField={sortField}
+                    sortOrder={sortOrder}
+                    onSort={handleSort}
+                  />
+                </th>
+                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">
+                  <SortHeader
+                    field="totalScore"
+                    label="总评"
+                    sortField={sortField}
+                    sortOrder={sortOrder}
+                    onSort={handleSort}
+                  />
+                </th>
+                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">
+                  操作
+                </th>
               </tr>
-            ) : (
-              grades.map((grade) => (
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {sortedGrades.map((grade, index) => (
                 <tr
                   key={grade.id}
-                  className="hover:bg-gray-50 transition-colors"
+                  className={`hover:bg-blue-50 transition-all duration-150 cursor-default ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'}`}
                 >
-                  <td className="px-4 py-3 text-sm text-gray-800 border-b">
-                    {editingId === grade.id ? (
-                      <input
-                        type="text"
-                        value={grade.studentName}
-                        onChange={(e) =>
-                          handleEditChange(
-                            grade.id,
-                            'studentName',
-                            e.target.value
-                          )
-                        }
-                        className="w-full px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      />
-                    ) : (
-                      <span className="font-medium">{grade.studentName}</span>
-                    )}
+                  <td className="px-6 py-3.5">
+                    <span className="font-medium text-gray-800 text-sm">
+                      {grade.studentName}
+                    </span>
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-800 border-b">
-                    {editingId === grade.id ? (
-                      <input
-                        type="text"
-                        value={grade.courseName}
-                        onChange={(e) =>
-                          handleEditChange(
-                            grade.id,
-                            'courseName',
-                            e.target.value
-                          )
-                        }
-                        className="w-full px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      />
-                    ) : (
-                      grade.courseName
-                    )}
+                  <td className="px-6 py-3.5">
+                    <span className="text-gray-700 text-sm">{grade.courseName}</span>
                   </td>
-                  <td className="px-4 py-3 text-sm text-center border-b">
-                    {editingId === grade.id ? (
-                      <input
-                        type="number"
-                        min="0"
-                        max="100"
-                        value={grade.usualScore}
-                        onChange={(e) =>
-                          handleEditChange(
-                            grade.id,
-                            'usualScore',
-                            Math.min(
-                              100,
-                              Math.max(0, Number(e.target.value))
-                            )
-                          )
-                        }
-                        className="w-20 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-center"
-                      />
-                    ) : (
-                      grade.usualScore
-                    )}
+                  <td className="px-6 py-3.5 text-center">
+                    <span className="inline-flex items-center justify-center min-w-9 h-6 px-2 bg-gray-100 text-gray-700 text-xs font-medium rounded-lg">
+                      {grade.usualScore}
+                    </span>
                   </td>
-                  <td className="px-4 py-3 text-sm text-center border-b">
-                    {editingId === grade.id ? (
-                      <input
-                        type="number"
-                        min="0"
-                        max="100"
-                        value={grade.midtermScore}
-                        onChange={(e) =>
-                          handleEditChange(
-                            grade.id,
-                            'midtermScore',
-                            Math.min(
-                              100,
-                              Math.max(0, Number(e.target.value))
-                            )
-                          )
-                        }
-                        className="w-20 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-center"
-                      />
-                    ) : (
-                      grade.midtermScore
-                    )}
+                  <td className="px-6 py-3.5 text-center">
+                    <span className="inline-flex items-center justify-center min-w-9 h-6 px-2 bg-gray-100 text-gray-700 text-xs font-medium rounded-lg">
+                      {grade.midtermScore}
+                    </span>
                   </td>
-                  <td className="px-4 py-3 text-sm text-center border-b">
-                    {editingId === grade.id ? (
-                      <input
-                        type="number"
-                        min="0"
-                        max="100"
-                        value={grade.finalScore}
-                        onChange={(e) =>
-                          handleEditChange(
-                            grade.id,
-                            'finalScore',
-                            Math.min(
-                              100,
-                              Math.max(0, Number(e.target.value))
-                            )
-                          )
-                        }
-                        className="w-20 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-center"
-                      />
-                    ) : (
-                      grade.finalScore
-                    )}
+                  <td className="px-6 py-3.5 text-center">
+                    <span className="inline-flex items-center justify-center min-w-9 h-6 px-2 bg-gray-100 text-gray-700 text-xs font-medium rounded-lg">
+                      {grade.finalScore}
+                    </span>
                   </td>
-                  <td
-                    className={`px-4 py-3 text-sm text-center font-bold border-b ${getScoreColor(
-                      grade.totalScore
-                    )}`}
-                  >
-                    {grade.totalScore}
+                  <td className="px-6 py-3.5 text-center">
+                    <div className="flex items-center justify-center gap-2">
+                      <span
+                        className={`inline-flex items-center justify-center min-w-10 h-7 px-2.5 rounded-lg text-xs font-semibold ${getScoreColor(grade.totalScore)}`}
+                      >
+                        {grade.totalScore}
+                      </span>
+                      <span
+                        className={`text-xs font-medium ${getScoreTextColor(grade.totalScore)}`}
+                      >
+                        {getGradeLevel(grade.totalScore)}
+                      </span>
+                    </div>
                   </td>
-                  <td className="px-4 py-3 text-sm text-center border-b">
-                    <div className="flex justify-center gap-2">
-                      {editingId === grade.id ? (
-                        <button
-                          onClick={() => setEditingId(null)}
-                          className="px-3 py-1 bg-green-500 text-white text-xs rounded hover:bg-green-600 transition-colors"
-                        >
-                          完成
-                        </button>
-                      ) : (
-                        <>
-                          <button
-                            onClick={() => setEditingId(grade.id)}
-                            className="px-3 py-1 bg-blue-500 text-white text-xs rounded hover:bg-blue-600 transition-colors"
-                          >
-                            编辑
-                          </button>
-                          <button
-                            onClick={() =>
-                              onViewDetail(grade.studentName)
-                            }
-                            className="px-3 py-1 bg-purple-500 text-white text-xs rounded hover:bg-purple-600 transition-colors"
-                          >
-                            详情
-                          </button>
-                          <button
-                            onClick={() => onDelete(grade.id)}
-                            className="px-3 py-1 bg-red-500 text-white text-xs rounded hover:bg-red-600 transition-colors"
-                          >
-                            删除
-                          </button>
-                        </>
-                      )}
+                  <td className="px-6 py-3.5 text-center">
+                    <div className="flex items-center justify-center gap-1">
+                      <button
+                        onClick={() => onViewDetail(grade.studentName)}
+                        className="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200"
+                        title="查看详情"
+                      >
+                        <Eye className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => onEditClick(grade)}
+                        className="p-1.5 text-gray-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all duration-200"
+                        title="编辑"
+                      >
+                        <Edit2 className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => onDelete(grade.id)}
+                        className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all duration-200"
+                        title="删除"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
                     </div>
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="px-6 py-2.5 border-t border-gray-100 bg-gray-50/80 flex items-center justify-center gap-1.5">
+        <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
+        <span className="text-xs text-gray-500">
+          提示：点击表头可按该列升序/降序排序
+        </span>
       </div>
     </div>
   );
