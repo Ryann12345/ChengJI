@@ -11,7 +11,7 @@ import {
   Pie,
   Cell,
 } from 'recharts';
-import { BarChart3, PieChart as PieChartIcon, Sparkles, FileText, TrendingUp } from 'lucide-react';
+import { BarChart3, PieChart as PieChartIcon, Sparkles } from 'lucide-react';
 
 interface ChartsSectionProps {
   courseAverages: { courseName: string; average: number }[];
@@ -48,40 +48,28 @@ const EmptyChartCard = ({
   color,
 }: EmptyChartCardProps) => (
   <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
-    <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
-      <div className="flex items-center gap-3">
-        <div className={`w-10 h-10 ${color} rounded-xl flex items-center justify-center`}>
-          <Icon className="w-5 h-5 text-white" />
-        </div>
-        <div>
-          <h2 className="text-base font-bold text-gray-800">{title}</h2>
-          <p className="text-xs text-gray-400">可视化数据统计</p>
-        </div>
+    <div className="flex items-center gap-3 px-5 py-4 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
+      <div className={`w-9 h-9 ${color} rounded-lg flex items-center justify-center`}>
+        <Icon className="w-4.5 h-4.5 text-white" />
+      </div>
+      <div>
+        <h2 className="text-sm font-bold text-gray-800">{title}</h2>
+        <p className="text-xs text-gray-400">可视化数据统计</p>
       </div>
     </div>
 
-    <div className="px-6 py-16 flex-1">
+    <div className="px-5 py-12 flex-1">
       <div className="flex flex-col items-center text-center h-full justify-center">
-        <div className="relative mb-5">
-          <div className="w-24 h-24 bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl flex items-center justify-center">
-            <Sparkles className="w-12 h-12 text-gray-300" />
-          </div>
-          <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-gray-200 rounded-2xl flex items-center justify-center">
-            <FileText className="w-4 h-4 text-gray-500" />
-          </div>
+        <div className="w-16 h-16 bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl flex items-center justify-center mb-4">
+          <Sparkles className="w-8 h-8 text-gray-300" />
         </div>
 
-        <h3 className="text-lg font-bold text-gray-700 mb-2">
+        <h3 className="text-base font-bold text-gray-700 mb-1.5">
           暂无统计数据
         </h3>
-        <p className="text-gray-400 text-sm max-w-xs leading-relaxed">
+        <p className="text-gray-400 text-xs leading-relaxed">
           {description}
         </p>
-
-        <div className="mt-5 flex items-center gap-2 text-xs text-gray-400">
-          <TrendingUp className="w-4 h-4" />
-          <span>添加数据后即可查看可视化图表</span>
-        </div>
       </div>
     </div>
   </div>
@@ -97,7 +85,7 @@ export const ChartsSection = ({
 
   if (!hasData) {
     return (
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <EmptyChartCard
           icon={BarChart3}
           title="各课程平均分统计"
@@ -117,24 +105,22 @@ export const ChartsSection = ({
   const totalCount = scoreDistribution.reduce((sum, item) => sum + item.count, 0);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
       <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
-        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
-              <BarChart3 className="w-5 h-5 text-blue-600" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-gray-800">各课程平均分统计</h2>
-              <p className="text-xs text-gray-400">
-                共 {courseAverages.length} 门课程
-              </p>
-            </div>
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
+          <div className="w-9 h-9 bg-blue-100 rounded-lg flex items-center justify-center">
+            <BarChart3 className="w-4.5 h-4.5 text-blue-600" />
+          </div>
+          <div>
+            <h2 className="text-sm font-bold text-gray-800">各课程平均分统计</h2>
+            <p className="text-xs text-gray-400">
+              共 {courseAverages.length} 门课程
+            </p>
           </div>
         </div>
 
-        <div className="p-6 flex-1">
-          <div className="h-72">
+        <div className="p-5 flex-1">
+          <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={courseAverages}
@@ -143,13 +129,13 @@ export const ChartsSection = ({
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" vertical={false} />
                 <XAxis
                   dataKey="courseName"
-                  tick={{ fill: '#6b7280', fontSize: 12 }}
+                  tick={{ fill: '#6b7280', fontSize: 11 }}
                   axisLine={{ stroke: '#e5e7eb' }}
                   tickLine={false}
                 />
                 <YAxis
                   domain={[0, 100]}
-                  tick={{ fill: '#6b7280', fontSize: 12 }}
+                  tick={{ fill: '#6b7280', fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                   tickCount={6}
@@ -159,9 +145,9 @@ export const ChartsSection = ({
                   contentStyle={{
                     backgroundColor: '#fff',
                     border: '1px solid #e5e7eb',
-                    borderRadius: '12px',
+                    borderRadius: '10px',
                     boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
-                    padding: '12px 16px',
+                    padding: '10px 14px',
                   }}
                   formatter={(value) => [`${typeof value === 'number' ? value : 0}分`, '平均分']}
                   labelStyle={{
@@ -172,15 +158,16 @@ export const ChartsSection = ({
                 />
                 <Legend
                   iconType="circle"
-                  iconSize={8}
+                  iconSize={7}
                   formatter={() => '平均分'}
+                  wrapperStyle={{ fontSize: '11px' }}
                 />
                 <Bar
                   dataKey="average"
                   name="平均分"
                   fill="url(#colorGradient)"
-                  radius={[8, 8, 0, 0]}
-                  barSize={40}
+                  radius={[6, 6, 0, 0]}
+                  barSize={36}
                 />
                 <defs>
                   <linearGradient id="colorGradient" x1="0" y1="0" x2="0" y2="1">
@@ -195,30 +182,28 @@ export const ChartsSection = ({
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
-        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
-              <PieChartIcon className="w-5 h-5 text-purple-600" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-gray-800">总评分数段分布</h2>
-              <p className="text-xs text-gray-400">
-                共 {totalCount} 人
-              </p>
-            </div>
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
+          <div className="w-9 h-9 bg-purple-100 rounded-lg flex items-center justify-center">
+            <PieChartIcon className="w-4.5 h-4.5 text-purple-600" />
+          </div>
+          <div>
+            <h2 className="text-sm font-bold text-gray-800">总评分数段分布</h2>
+            <p className="text-xs text-gray-400">
+              共 {totalCount} 人
+            </p>
           </div>
         </div>
 
-        <div className="p-6 flex-1">
-          <div className="h-72">
+        <div className="p-5 flex-1">
+          <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
                   data={scoreDistribution.filter((d) => d.count > 0)}
                   cx="50%"
                   cy="50%"
-                  innerRadius={55}
-                  outerRadius={85}
+                  innerRadius={50}
+                  outerRadius={75}
                   paddingAngle={4}
                   dataKey="count"
                   nameKey="range"
@@ -234,9 +219,9 @@ export const ChartsSection = ({
                   contentStyle={{
                     backgroundColor: '#fff',
                     border: '1px solid #e5e7eb',
-                    borderRadius: '12px',
+                    borderRadius: '10px',
                     boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
-                    padding: '12px 16px',
+                    padding: '10px 14px',
                   }}
                   formatter={(value, _name, props) => {
                     const payload = props as { payload?: { range?: string } };
@@ -251,24 +236,24 @@ export const ChartsSection = ({
           </div>
         </div>
 
-        <div className="px-6 pb-6">
-          <div className="grid grid-cols-2 gap-3">
+        <div className="px-5 pb-5">
+          <div className="grid grid-cols-2 gap-2.5">
             {scoreDistribution.map((item, index) => (
               <div
                 key={item.range}
-                className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
+                className="flex items-center gap-2.5 p-2.5 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
               >
                 <div
-                  className="w-4 h-4 rounded-full flex-shrink-0"
+                  className="w-3 h-3 rounded-full flex-shrink-0"
                   style={{ backgroundColor: COLORS[index % COLORS.length] }}
                 />
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-gray-700 truncate">
+                  <p className="text-xs font-medium text-gray-700 truncate">
                     {RANGE_LABELS[item.range] || item.range}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-bold text-gray-800">
+                  <p className="text-xs font-bold text-gray-800">
                     {item.count}人
                   </p>
                   <p className="text-xs text-gray-400">

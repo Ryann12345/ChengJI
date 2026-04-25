@@ -37,23 +37,23 @@ export const FilterBar = ({
 }: FilterBarProps) => {
   const hasActiveFilters = selectedCourse || searchKeyword || scoreFilter !== 'all';
 
-  const inputBaseStyle = 'h-11 px-4 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition-all duration-200 bg-white';
-  const buttonBaseStyle = 'h-11 px-4 text-sm font-medium rounded-xl transition-all duration-200 flex items-center gap-2';
+  const inputBaseStyle = 'h-10 px-3.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition-all duration-200 bg-white';
+  const buttonBaseStyle = 'h-10 px-4 text-sm font-medium rounded-lg transition-all duration-200 flex items-center gap-2';
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-      <div className="flex flex-col gap-5">
-        <div className="flex flex-col lg:flex-row gap-4">
-          <div className="flex flex-col md:flex-row gap-4 flex-1">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col lg:flex-row gap-3 items-start lg:items-end">
+          <div className="flex flex-col gap-3 flex-1 w-full lg:w-auto lg:flex-row">
             <div className="flex-1 min-w-0">
-              <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">
                 课程筛选
               </label>
               <div className="relative">
                 <select
                   value={selectedCourse}
                   onChange={(e) => onCourseChange(e.target.value)}
-                  className={`${inputBaseStyle} w-full appearance-none pr-10 cursor-pointer`}
+                  className={`${inputBaseStyle} w-full appearance-none pr-9 cursor-pointer`}
                 >
                   <option value="">全部课程</option>
                   {courseNames.map((name) => (
@@ -67,7 +67,7 @@ export const FilterBar = ({
             </div>
 
             <div className="flex-1 min-w-0">
-              <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">
                 学生搜索
               </label>
               <div className="relative">
@@ -77,13 +77,13 @@ export const FilterBar = ({
                   value={searchKeyword}
                   onChange={(e) => onSearchChange(e.target.value)}
                   placeholder="输入学生姓名搜索..."
-                  className={`${inputBaseStyle} w-full pl-10`}
+                  className={`${inputBaseStyle} w-full pl-9`}
                 />
               </div>
             </div>
           </div>
 
-          <div className="flex items-end gap-3">
+          <div className="flex-shrink-0">
             <button
               onClick={onReset}
               disabled={!hasActiveFilters}
@@ -95,20 +95,20 @@ export const FilterBar = ({
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider flex-shrink-0">
             成绩等级
           </span>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2">
             {scoreFilterOptions.map((option) => {
               const isActive = scoreFilter === option.value;
               return (
                 <button
                   key={option.value}
                   onClick={() => onScoreFilterChange(option.value)}
-                  className={`h-9 px-4 text-sm font-medium rounded-xl flex items-center gap-1.5 transition-all duration-200 ${isActive ? `${option.color} ${option.bgColor} ring-2 ring-current ring-opacity-20` : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'}`}
+                  className={`h-9 px-3.5 text-sm font-medium rounded-lg flex items-center gap-1.5 transition-all duration-200 ${isActive ? `${option.color} ${option.bgColor} ring-2 ring-current ring-opacity-20` : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'}`}
                 >
-                  <option.icon className="w-4 h-4" />
+                  <option.icon className="w-3.5 h-3.5" />
                   {option.label}
                 </button>
               );
@@ -116,10 +116,10 @@ export const FilterBar = ({
           </div>
         </div>
 
-        <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="flex items-center gap-2.5">
+        <div className="pt-3 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div className="flex items-center gap-2">
             <span className="text-sm text-gray-500">当前显示</span>
-            <span className="inline-flex items-center justify-center min-w-10 h-7 px-3 bg-blue-50 text-blue-700 text-sm font-bold rounded-xl">
+            <span className="inline-flex items-center justify-center min-w-8 h-6 px-2 bg-blue-50 text-blue-700 text-sm font-bold rounded-lg">
               {filteredCount}
             </span>
             <span className="text-sm text-gray-500">条记录</span>
@@ -134,8 +134,8 @@ export const FilterBar = ({
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs text-gray-400">当前筛选：</span>
               {selectedCourse && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 text-sm font-medium rounded-xl">
-                  <BookOpen className="w-4 h-4" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded-lg">
+                  <BookOpen className="w-3.5 h-3.5" />
                   课程：{selectedCourse}
                   <button
                     onClick={() => onCourseChange('')}
@@ -146,8 +146,8 @@ export const FilterBar = ({
                 </span>
               )}
               {searchKeyword && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-xl">
-                  <Search className="w-4 h-4" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-green-50 text-green-700 text-xs font-medium rounded-lg">
+                  <Search className="w-3.5 h-3.5" />
                   搜索：{searchKeyword}
                   <button
                     onClick={() => onSearchChange('')}
@@ -158,8 +158,8 @@ export const FilterBar = ({
                 </span>
               )}
               {scoreFilter !== 'all' && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-purple-50 text-purple-700 text-sm font-medium rounded-xl">
-                  <Trophy className="w-4 h-4" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-purple-50 text-purple-700 text-xs font-medium rounded-lg">
+                  <Trophy className="w-3.5 h-3.5" />
                   等级：{scoreFilterOptions.find((o) => o.value === scoreFilter)?.label}
                   <button
                     onClick={() => onScoreFilterChange('all')}
